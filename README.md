@@ -1,20 +1,165 @@
-# Laporan Praktikum Modul 1 - Code Blocks IDE & Pengenalan Bahasa C++ (Bagian Pertama)
+<div align="center">
 
-## Biodata
+# 💻 Laporan Praktikum Modul 1
+### Code::Blocks IDE & Pengenalan Bahasa C++ (Bagian Pertama)
 
-| | |
-|---|---|
-| **Nama** | [RAKHMAT PRATAMA] |
-| **NIM** | [109082530037] |
-| **Kelas** | [S1IF-13-01] |
-| **Mata Kuliah** | Struktur Data |
-| **Program Studi** | S1 Informatika, Fakultas Informatika, Telkom University |
+![C++](https://img.shields.io/badge/Bahasa-C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![IDE](https://img.shields.io/badge/IDE-Code%3A%3ABlocks-41AD48?style=for-the-badge)
+![Mata Kuliah](https://img.shields.io/badge/Struktur%20Data-Modul%2001-E4002B?style=for-the-badge)
+
+**Rakhmat Pratama** · 109082530037 · S1IF-13-01
+
+S1 Informatika · Fakultas Informatika · Telkom University
+
+</div>
 
 ---
 
-## Unguided
+## 📑 Daftar Isi
 
-### 1. Buatlah program yang menerima input-an dua buah bilangan bertipe float, kemudian memberikan output-an hasil penjumlahan, pengurangan, perkalian, dan pembagian dari dua bilangan tersebut.
+| No | Bagian | Isi |
+|:--:|---|---|
+| 1 | [Dasar Teori](#dasar-teori) | Konsep C++ yang dipakai pada modul |
+| 2 | [Unguided 1](#unguided-1) | Operasi aritmatika dua bilangan |
+| 3 | [Unguided 2](#unguided-2) | Angka menjadi tulisan |
+| 4 | [Unguided 3](#unguided-3) | Pola mirror |
+| 5 | [Kesimpulan](#kesimpulan) | Ringkasan hasil praktikum |
+| 6 | [Daftar Pustaka](#daftar-pustaka) | Sumber rujukan |
+
+---
+
+<a id="dasar-teori"></a>
+
+## 📘 Dasar Teori
+
+### 1. Bahasa C++
+
+C++ adalah bahasa pemrograman yang dikembangkan oleh Bjarne Stroustrup di AT&T Bell Laboratories pada awal 1980-an sebagai pengembangan dari bahasa C. Awalnya bahasa ini disebut *C with Classes*, lalu dinamai C++. Operator `++` berarti menaikkan nilai, sehingga nama tersebut menggambarkan C yang disempurnakan [1], [2]. C++ mendukung pemrograman prosedural maupun berorientasi objek.
+
+### 2. Code::Blocks IDE
+
+*Integrated Development Environment* (IDE) menyatukan editor kode, *compiler*, dan *debugger* dalam satu aplikasi. Code::Blocks adalah IDE gratis, *open-source*, dan lintas platform untuk C, C++, dan Fortran. Paket `mingw-setup` sudah menyertakan *compiler* GCC untuk Windows [1], [7].
+
+```mermaid
+flowchart LR
+    A[Tulis kode .cpp] --> B[Build / Compile]
+    B -->|Ada error| C[Baca Build messages]
+    C --> A
+    B -->|Berhasil| D[Run]
+    D --> E[Lihat output]
+```
+
+| Aksi | Fungsi | Shortcut |
+|---|---|:--:|
+| Build | Mengompilasi kode menjadi program | `Ctrl+F9` |
+| Run | Menjalankan program hasil build | `Ctrl+F10` |
+| Build and Run | Build lalu langsung run | `F9` |
+| Rebuild | Mengompilasi ulang seluruh program | `Ctrl+F11` |
+
+### 3. Struktur Dasar Program C++
+
+```cpp
+#include <iostream>     // library input/output
+using namespace std;    // memakai namespace std
+
+int main() {            // fungsi utama, awal eksekusi
+    cout << "Hello World!" << endl;
+    return 0;           // program selesai dengan normal
+}
+```
+
+Setiap pernyataan diakhiri titik koma (`;`), blok program diapit kurung kurawal `{ }`, dan komentar ditulis dengan `//` atau `/* */` [1], [5].
+
+### 4. Identifier, Variabel, dan Konstanta
+
+*Identifier* adalah nama untuk variabel, konstanta, atau fungsi. Nama harus diawali huruf atau garis bawah, tidak boleh mengandung spasi atau operator, tidak boleh berupa kata kunci, dan bersifat *case sensitive* (`nilai` berbeda dengan `Nilai`) [1], [4].
+
+Variabel menyimpan nilai yang dapat berubah, sedangkan konstanta menyimpan nilai tetap yang dideklarasikan dengan `const` [1].
+
+```cpp
+int umur = 19;            // variabel
+const float PHI = 3.14;   // konstanta
+```
+
+### 5. Tipe Data Dasar
+
+| Tipe | Kegunaan | Ukuran umum* | Contoh |
+|---|---|:--:|---|
+| `char` | Satu karakter | 1 byte | `'A'` |
+| `int` | Bilangan bulat | 4 byte | `100` |
+| `float` | Bilangan pecahan, presisi sekitar 7 digit | 4 byte | `12.5f` |
+| `double` | Bilangan pecahan, presisi sekitar 15 digit | 8 byte | `3.14159265` |
+| `bool` | Nilai logika | 1 byte | `true` |
+
+\*Ukuran bergantung pada *compiler* dan sistem, serta dapat diperiksa dengan operator `sizeof` [4]. Modul mencantumkan `int` 2 byte, yang berlaku pada *compiler* lama 16-bit [1].
+
+Tipe dapat diberi pemodifikasi seperti `unsigned`, `short`, dan `long` untuk mengubah jangkauan nilainya [1].
+
+### 6. Input dan Output
+
+`cout` dengan operator `<<` menampilkan data, sedangkan `cin` dengan operator `>>` membaca masukan dari keyboard. `endl` atau `\n` digunakan untuk pindah baris. Berbeda dengan `printf()` pada C, `cin` dan `cout` tidak memerlukan penentu format seperti `%d` atau `%f` [1], [5].
+
+```cpp
+int x;
+cin >> x;
+cout << "Nilai = " << x << endl;
+```
+
+### 7. Operator
+
+| Kelompok | Operator | Keterangan |
+|---|---|---|
+| Aritmatika | `+` `-` `*` `/` `%` | Hitungan dasar dan sisa bagi |
+| Penugasan | `=` `+=` `-=` `*=` `/=` `%=` | Memberi atau memperbarui nilai |
+| Relasi | `==` `!=` `<` `>` `<=` `>=` | Membandingkan dua nilai |
+| Logika | `&&` `\|\|` `!` | AND, OR, NOT |
+| Increment/Decrement | `++` `--` | Menambah atau mengurangi 1 |
+
+Pembagian antara dua `int` membuang bagian desimal (`7 / 2 = 3`), sedangkan `%` menghasilkan sisanya (`7 % 2 = 1`). Pada bentuk *prefix* (`++i`) nilai dinaikkan sebelum dipakai, sedangkan pada *postfix* (`i++`) nilai lama dipakai lebih dulu [1], [4].
+
+### 8. Percabangan (Kondisional)
+
+Percabangan menentukan bagian kode yang dijalankan berdasarkan suatu kondisi [1], [6].
+
+- `if` menjalankan pernyataan jika kondisi benar.
+- `if - else if - else` memilih satu dari beberapa kemungkinan.
+- `switch - case` membandingkan satu nilai bulat atau karakter dengan beberapa pilihan. `break` mencegah eksekusi berlanjut ke `case` berikutnya.
+- Operator kondisional `kondisi ? a : b` adalah bentuk singkat `if - else`.
+
+### 9. Perulangan
+
+Perulangan menjalankan blok kode berulang kali dan harus memiliki kondisi berhenti [1], [6].
+
+| Bentuk | Pengecekan kondisi | Cocok digunakan saat |
+|---|---|---|
+| `for` | Di awal | Jumlah perulangan sudah diketahui |
+| `while` | Di awal | Perulangan bergantung pada kondisi |
+| `do - while` | Di akhir | Blok harus dijalankan minimal sekali |
+
+Perulangan di dalam perulangan disebut *nested loop* dan umum dipakai untuk mencetak pola: perulangan luar mengatur baris, perulangan dalam mengatur isi tiap baris.
+
+### 10. Fungsi dan Struct
+
+**Fungsi** adalah blok kode bernama yang dapat dipanggil berulang kali. Fungsi bertipe `void` tidak mengembalikan nilai [1], [3].
+
+**Struct** adalah tipe data bentukan yang mengelompokkan beberapa variabel, boleh berbeda tipe, dalam satu nama. Anggotanya diakses dengan tanda titik [1], [3].
+
+```cpp
+struct Mahasiswa {
+    char nama[40];
+    int nilai;
+};
+```
+
+---
+
+## 🧪 Unguided
+
+<a id="unguided-1"></a>
+
+### 1. ➗ Operasi Aritmatika Dua Bilangan
+
+> **Soal:** Buatlah program yang menerima input-an dua buah bilangan bertipe float, kemudian memberikan output-an hasil penjumlahan, pengurangan, perkalian, dan pembagian dari dua bilangan tersebut.
 
 #### soal1.cpp
 
@@ -40,6 +185,7 @@ int main() {
     cout << "Hasil pengurangan : " << a << " - " << b << " = " << selisih << endl;
     cout << "Hasil perkalian   : " << a << " * " << b << " = " << kali << endl;
 
+    // pembagian: pembagi tidak boleh nol
     if (b != 0) {
         bagi = a / b;
         cout << "Hasil pembagian   : " << a << " / " << b << " = " << bagi << endl;
@@ -51,11 +197,9 @@ int main() {
 }
 ```
 
-### Output Unguided :
+#### Output
 
-##### Output
-
-![Screenshot Output Unguided 1](Soal1.png)
+![Screenshot Output Unguided 1](output/Soal1.png)
 
 Contoh hasil eksekusi (input 12.5 dan 4):
 
@@ -71,6 +215,21 @@ Hasil pembagian   : 12.5 / 4 = 3.125
 
 #### Penjelasan
 
+**Alur program:**
+
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[/Input a dan b/]
+    B --> C[Hitung jumlah, selisih, kali]
+    C --> D[/Tampilkan hasil/]
+    D --> E{b != 0?}
+    E -->|Ya| F[/Tampilkan a / b/]
+    E -->|Tidak| G[/Pesan: tidak dapat dibagi/]
+    F --> H([Selesai])
+    G --> H
+```
+
+
 Program ini menerima dua bilangan yang disimpan pada variabel `a` dan `b` bertipe `float`. Tipe `float` dipilih karena soal meminta bilangan pecahan, sehingga bilangan desimal seperti 12.5 dapat disimpan dan hasil pembagian tidak dibulatkan menjadi bilangan bulat.
 
 Alur program:
@@ -84,7 +243,11 @@ Alur program:
 
 ---
 
-### 2. Buatlah sebuah program yang menerima masukan angka dan mengeluarkan output nilai angka tersebut dalam bentuk tulisan. Angka yang akan di-input-kan user adalah bilangan bulat positif mulai dari 0 s.d 100.
+<a id="unguided-2"></a>
+
+### 2. 🔤 Angka Menjadi Tulisan
+
+> **Soal:** Buatlah sebuah program yang menerima masukan angka dan mengeluarkan output nilai angka tersebut dalam bentuk tulisan. Angka yang akan di-input-kan user adalah bilangan bulat positif mulai dari 0 s.d 100.
 
 #### soal2.cpp
 
@@ -92,6 +255,7 @@ Alur program:
 #include <iostream>
 using namespace std;
 
+// mencetak tulisan angka 1 sampai 9
 void cetakSatuan(int n) {
     switch (n) {
         case 1: cout << "satu";   break;
@@ -146,11 +310,9 @@ int main() {
 }
 ```
 
-### Output Unguided :
+#### Output
 
-##### Output
-
-![Screenshot Output Unguided 2](Soal2.png)
+![Screenshot Output Unguided 2](output/Soal2.png)
 
 Contoh hasil eksekusi untuk beberapa masukan:
 
@@ -168,6 +330,20 @@ Contoh hasil eksekusi untuk beberapa masukan:
 
 #### Penjelasan
 
+**Alur program:**
+
+```mermaid
+flowchart TD
+    A[/Input angka/] --> B{0 sampai 100?}
+    B -->|Tidak| C[/Pesan kesalahan/]
+    B -->|Ya| D{Kelompok angka}
+    D -->|0, 10, 11, 100| E[nol, sepuluh, sebelas, seratus]
+    D -->|1-9| F[satuan]
+    D -->|12-19| G[satuan + belas]
+    D -->|20-99| H[satuan + puluh + satuan]
+```
+
+
 Program ini mengubah angka bulat 0 sampai 100 menjadi tulisan dalam bahasa Indonesia. Karena aturan penulisan angka Indonesia berbeda-beda untuk tiap kelompok, program memakai percabangan `if - else if - else` dan satu fungsi bantu.
 
 1. **Fungsi `cetakSatuan(int n)`** memakai pernyataan `switch` untuk mencetak tulisan angka 1 sampai 9 (satu, dua, ..., sembilan). Setiap `case` diakhiri `break` agar eksekusi tidak jatuh ke `case` berikutnya. Fungsi ini dipakai berulang kali sehingga kode tidak perlu ditulis ulang.
@@ -184,7 +360,11 @@ Karena `angka` bertipe `int`, operasi `/` menghasilkan pembagian bilangan bulat 
 
 ---
 
-### 3. Buatlah program yang dapat memberikan input dan output sebagai berikut (Mirror).
+<a id="unguided-3"></a>
+
+### 3. 🪞 Pola Mirror
+
+> **Soal:** Buatlah program yang dapat memberikan input dan output sebagai berikut (Mirror).
 
 ```
 input: 3
@@ -210,16 +390,20 @@ int main() {
     cout << "output:" << endl;
 
     for (int baris = n; baris >= 0; baris--) {
+        // spasi di depan agar bentuk menjadi rata tengah (piramida)
         for (int s = 0; s < (n - baris) * 2; s++) {
             cout << " ";
         }
 
+        // sisi kiri: angka menurun dari baris sampai 1
         for (int i = baris; i >= 1; i--) {
             cout << i << " ";
         }
 
+        // tanda pemisah tengah
         cout << "*";
 
+        // sisi kanan: angka menaik dari 1 sampai baris
         for (int i = 1; i <= baris; i++) {
             cout << " " << i;
         }
@@ -231,11 +415,9 @@ int main() {
 }
 ```
 
-### Output Unguided :
+#### Output
 
-##### Output
-
-![Screenshot Output Unguided 3](Soal3.png)
+![Screenshot Output Unguided 3](output/Soal3.png)
 
 Contoh hasil eksekusi (input 3):
 
@@ -249,6 +431,22 @@ output:
 ```
 
 #### Penjelasan
+
+**Alur program:**
+
+```mermaid
+flowchart TD
+    A[/Input n/] --> B[baris = n]
+    B --> C{baris >= 0?}
+    C -->|Ya| D[Cetak spasi]
+    D --> E[Cetak baris sampai 1]
+    E --> F[Cetak *]
+    F --> G[Cetak 1 sampai baris]
+    G --> H[Pindah baris, baris--]
+    H --> C
+    C -->|Tidak| I([Selesai])
+```
+
 
 Program ini mencetak pola cermin (mirror) dari angka `n` yang dimasukkan pengguna. Pola terdiri dari `n + 1` baris. Baris pertama memuat angka `n` sampai 1 di kiri, tanda `*` di tengah, dan angka 1 sampai `n` di kanan. Setiap baris berikutnya berisi satu angka lebih sedikit di tiap sisi, sampai baris terakhir hanya berisi `*`.
 
@@ -265,7 +463,9 @@ Catatan: penyejajaran hanya rapi untuk `n` satu digit (1 sampai 9), karena angka
 
 ---
 
-## Kesimpulan
+<a id="kesimpulan"></a>
+
+## ✅ Kesimpulan
 
 Dari praktikum Modul 1 ini dapat disimpulkan bahwa:
 
@@ -277,9 +477,14 @@ Dari praktikum Modul 1 ini dapat disimpulkan bahwa:
 
 ---
 
-## Daftar Pustaka
+<a id="daftar-pustaka"></a>
+
+## 📚 Daftar Pustaka
 
 1. Laboratorium Informatika, Fakultas Informatika, Telkom University. *Modul 1: Code Blocks IDE & Pengenalan Bahasa C++ (Bagian Pertama)*. Modul Praktikum Struktur Data.
 2. Stroustrup, B. (2013). *The C++ Programming Language* (4th ed.). Addison-Wesley.
-3. cppreference.com. *C++ reference: Operators, Statements (if, switch, for), and Input/output library*. https://en.cppreference.com
-4. cplusplus.com. *C++ Language Tutorial*. https://cplusplus.com/doc/tutorial/
+3. Deitel, P., & Deitel, H. (2017). *C++ How to Program* (10th ed.). Pearson.
+4. cppreference.com. *C++ Reference*. https://en.cppreference.com
+5. cplusplus.com. *C++ Language Tutorial*. https://cplusplus.com/doc/tutorial/
+6. LearnCpp.com. *Learn C++*. https://www.learncpp.com
+7. The Code::Blocks Team. *Code::Blocks*. https://www.codeblocks.org
